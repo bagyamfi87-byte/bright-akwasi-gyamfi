@@ -1,0 +1,3 @@
+model,delta_mae,ci_low,ci_high,bootstrap_draws,firm_clusters,assumption
+Investment only,0.0008861057726280144,0.0007728224157874394,0.0009974334080355277,3000,3883,conditional on fixed fitted models
+CHE cash only,0.00009000545629978336,0.00007592121160396461,0.00010426225318344578,3000,3883,conditional on fixed fitted models
