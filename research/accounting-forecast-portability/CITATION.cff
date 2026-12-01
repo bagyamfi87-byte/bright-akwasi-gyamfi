@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research code, please cite the GitHub repository and the associated manuscript."
+title: "Accounting Measurement Comparability and Forecast Portability: Research Code"
+authors:
+  - family-names: Gyamfi
+    given-names: Bright Akwasi
+type: software
+year: 2026
+url: "https://github.com/bagyamfi87-byte/bright-akwasi-gyamfi/tree/main/research/accounting-forecast-portability"
+license: "LicenseRef-All-Rights-Reserved"
