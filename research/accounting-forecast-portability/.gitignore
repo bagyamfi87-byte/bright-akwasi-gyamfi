@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.pyc
+source_extracts/
+source_inputs/
+**/*Predictions.csv.gz
+**/*Training.csv.gz
+*.xlsx
+*.docx
+.env
