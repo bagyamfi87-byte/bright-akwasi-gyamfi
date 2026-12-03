@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env*
+*api_key*
+*secret*
+*.npz
+reproduced_outputs/
+cache/
+raw_jpx/
+raw_edinet/
+raw_prices/

@@ -1,0 +1,19 @@
+market,origin_2024,destination_2025,n_transition,n_original
+Prime,Unavailable,Unavailable,0,579
+Prime,Unavailable,Partially available,98,579
+Prime,Unavailable,Available,481,579
+Prime,Partially available,Unavailable,0,342
+Prime,Partially available,Partially available,114,342
+Prime,Partially available,Available,228,342
+Prime,Available,Unavailable,0,555
+Prime,Available,Partially available,10,555
+Prime,Available,Available,545,555
+Standard,Unavailable,Unavailable,1192,1203
+Standard,Unavailable,Partially available,6,1203
+Standard,Unavailable,Available,5,1203
+Standard,Partially available,Unavailable,2,68
+Standard,Partially available,Partially available,64,68
+Standard,Partially available,Available,2,68
+Standard,Available,Unavailable,0,39
+Standard,Available,Partially available,0,39
+Standard,Available,Available,39,39

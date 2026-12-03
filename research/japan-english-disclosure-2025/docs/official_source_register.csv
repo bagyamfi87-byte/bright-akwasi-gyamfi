@@ -1,0 +1,12 @@
+Source,Type,Exact URL,Use / limitation,Status
+"Official legal reform May 9, 2024",JPX PDF,https://www.jpx.co.jp/english/rules-participants/rules/revise/dh3otn00000066d7-att/outline.pdf,IMPLEMENTATION_AND_MAY_2024_ANNOUNCEMENT,VERIFIED_OFFICIAL
+Listed Company Search retention 121 months,JPX webpage,https://www.jpx.co.jp/english/listing/co-search/01.html,2023_EVENTS_PUBLICLY_BROWSABLE,VERIFIED_OFFICIAL
+March 2025 stock classification,JPX PDF,https://www.jpx.co.jp/english/markets/statistics-equities/price/sjcobq0000013qhd-att/st_202503.pdf,24_PRIME_24_STANDARD_INITIAL,VERIFIED_STAGE34
+March 25 2025 grace initial snapshot,JPX archived original XLSX,https://web.archive.org/web/20250325122034/https://www.jpx.co.jp/listing/others/en-disclosures/um3qrc0000011dv0-att/ListofCompanies_JP.xlsx,114_COMPANIES_ORIGINAL_RETRIEVED,VERIFIED_STAGE38
+October 2026 English company-level practice,JPX original XLSX,https://www.jpx.co.jp/english/equities/listed-co/disclosure-gate/availability/b5b4pj000003y78a-att/202610_tse_englishdisclosure.xlsx,SELF_REPORTED_NOT_ORIGINAL_TIMES,VERIFIED_STAGE38
+2022-25 group survey reports,JPX official PDFs,see annual row URLs in aggregate sheet,MARKET_LEVEL_NOT_FIXED_FIRMS,VERIFIED_STAGE39
+2024-12 firm-level survey archive,JPX/Wayback historical XLSX,https://www.jpx.co.jp/english/equities/listed-co/disclosure-gate/availability/b5b4pj000003y78a-att/202412_tse_englishdisclosure.xlsx,"ORIGINAL 2024 FILE NOW AVAILABLE; exact code/status verified; year-end survey, not event timestamps",RECOVERED_USER_PROVIDED_ORIGINAL_ZIP_VALIDATED_2026_12_02
+Public Japanese notices by stock code,Yanoshin thirdparty,https://webapi.yanoshin.jp/tdnet/,SECONDARY_OBSERVED_ONLY_UNDERCOVERS_JPX,48_CODES_READ_AND_CORROBORATED_PARTIALLY
+2024-09-26 Broadmedia original nonfinancial PDFs,Original JPX PDFs,https://www2.jpx.co.jp/disc/43470/140120240925588716.pdf,KNOWN_JPX_EVENT_MISSING_FROM_YANOSHIN,PRIMARY_CROSSCHECK_STAGE40
+2025-09-04 Sekisui original bilingual pair,Original JPX PDFs,https://www2.jpx.co.jp/disc/19280/140120250903553050.pdf,2025_EVENT_OUTSIDE_48_PILOT,PRIMARY_PAIR_STAGE40
+2024-09-24 Oriental Land nonfinancial original,Original JPX PDF,https://www2.jpx.co.jp/disc/46610/140120240924587984.pdf,EN_NOT_CLAIMED,PRIMARY_DOC_JPX

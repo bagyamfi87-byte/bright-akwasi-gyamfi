@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: 'If this repository assists your research, please cite the software and data assembly and the original JPX/TSE/EDINET source documents.'
+authors:
+  - family-names: Gyamfi
+    given-names: Bright Akwasi
+title: 'Japan 2025 English Disclosure: Harmonized Issuer Panels and Replication Code'
+version: '1.0.0'
+date-released: '2026-12-03'
+url: 'https://github.com/bagyamfi87-byte/bright-akwasi-gyamfi/tree/main/research/japan-english-disclosure-2025'
+repository-code: 'https://github.com/bagyamfi87-byte/bright-akwasi-gyamfi'
+keywords:
+  - Japan
+  - English disclosure
+  - EDINET
+  - foreign ownership
+  - replication

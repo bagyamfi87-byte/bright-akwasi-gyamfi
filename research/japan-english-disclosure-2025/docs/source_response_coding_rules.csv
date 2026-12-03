@@ -1,0 +1,7 @@
+Original survey field,Analysis rule,What it does not imply
+Available,AnyEnglish = 1; FullStatus = 1,Not certified full-text equivalence
+Partially available,AnyEnglish = 1; FullStatus = 0,Not a measure of semantic omission
+Unavailable,AnyEnglish = 0; FullStatus = 0,Not verified absence of every English document
+NR,Outcome missing (NA),Not coded as unavailable / zero
+Simultaneously,ReportedSimultaneous = 1 if English available,Not independent original-file timestamp match
+Same day / next day or later,ReportedSimultaneous = 0 if English available,Does not quantify the delay in minutes

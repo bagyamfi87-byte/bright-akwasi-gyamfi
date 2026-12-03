@@ -1,0 +1,7 @@
+metric,count,interpretation
+Original historical grace applicants recorded,114,"March 25 2025 snapshot, later updates not fully verified"
+Grace registrants in 2023-25 stable Prime sample,93,Excluded from primary group
+March 2025 market classification in original verified Stage41 subset,168,Verified only for limited nonrandom 48 + 144 sample
+Primary firms with original March 2025 verified market segment,164,Not full historical classification
+Unverified March 2025 legal market among primary companies,2819,2024 year-end segment used as assignment proxy
+Primary firms with source survey 2024 segment different verified March 2025 segment,0,Require original firm-month review; retain proxy not verified label

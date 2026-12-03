@@ -1,0 +1,8 @@
+Audit check,Verified observation,Interpretation
+Original ZIP-to-CSV reconciliation,"11,450/11,450 firm-year statuses matched",High-confidence input provenance for firm survey status
+Three-year code linkage,"3,622 common issuers",Allows longitudinal descriptive changes
+Stable survey segment,"3,580 common issuers",Removes observed December segment switches
+Original March grace register,114 original records; 93 within stable Prime,Incomplete later legal assignment
+Original March market verification,168 distinct audited issuers,Most primary-sample treatment proxy labels unverified
+V7 original-document search,"3,883 log rows, 45 firms",Not a representative bilingual timestamp-matched sample
+Original firm-specific paired timestamps,Not established in V8–V10,No event-level information-delay or price-response claim

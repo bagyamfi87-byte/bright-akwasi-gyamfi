@@ -1,0 +1,5 @@
+model,eligible_N,positive_outcomes,foreign_ownership_coefficient,se_type,se,ci_low,ci_high,p_value
+early_adoption,666,109,0.00235,HC3,NA,-0.00149,0.00620,0.231
+entrant_2025_available_scope,562,467,0.00237,HC3,0.00215,-0.00184,0.00658,0.270
+upgrade_2025_available,334,223,0.00034,HC3,NA,-0.00530,0.00598,0.906
+pooled_flow,1562,951_distinct_firms,0.00177858754,issuer_clustered,0.00130378723,-0.00077679,0.00433396,0.172514
