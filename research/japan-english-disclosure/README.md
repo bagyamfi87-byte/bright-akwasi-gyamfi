@@ -27,3 +27,9 @@ The original analytical workbook is intentionally **not hosted in this public re
 This repository does NOT provide the full 2023–2025 source-file reconstruction, EDINET foreign-ownership panel, foreign-ownership models, Holm or Romano–Wolf multiple-testing adjustments, joint bootstrap/H5 specifications, or original within-firm bilingual document fixed-effects analysis. Some numerical coefficients are preserved in a separate workbook but that is not equivalent to code that re-estimates them. No Zenodo DOI or anonymized mirror has been created.
 
 **Do not describe this as a full manuscript replication package or cite this identified URL in a blinded manuscript.**
+
+## Tables 6–8 estimator (added 3 December 2026)
+
+[Python implementation](code/estimate_tables_6_8.py) | [Input schema, model definitions and caveats](code/TABLES_6_8_README.md) | [Estimation dependencies](requirements-estimation.txt)
+
+The new estimator contains ownership linear-probability models with HC3, early/scope/upgrade cohorts, full-issuer joint resampling (5,000 draws by default), Holm and studentized Romano–Wolf stepdown testing, pooled ownership-slope contrasts, and issuer-paired document-scope fixed effects. It needs the non-public EDINET-linked ownership input panel with `fo_2023_pp` and is **not yet validated to reproduce the final published numerical coefficients**. The existence of executable code is not evidence of full manuscript replication.
