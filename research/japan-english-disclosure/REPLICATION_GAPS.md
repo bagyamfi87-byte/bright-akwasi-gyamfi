@@ -1,15 +1,21 @@
-# Full replication deposit — outstanding checklist
+# Replication status and missing components (3 December 2026)
 
-The present GitHub folder is NOT the complete research archive.
+## Available reproducible calculations
+- Published aggregate margins, and optional Frechet bound calculations (supplemental, not current primary tables).
+- New script `code/rebuild_descriptive_tables.py` computes the matched 2024–2025 firm-level **descriptive** rates and material-fact transitions from the separately held `Japan_V8_V10_Empirical_Results.xlsx`.
+- The V8–V10 workbook is **not hosted in this public repository**, pending review of JPX reuse/redistribution rights.
 
-- [ ] Upload the original JPX extracted survey CSVs `202312_tse_englishdisclosure.csv`, `202412_tse_englishdisclosure.csv`, `202512_tse_englishdisclosure.csv`, after checking redistribution rules.
-- [ ] Upload V7 issuer-recovery summary, queue, and log, plus documented provenance.
-- [ ] Upload final clean company-level analytic panel (1,476-company sample) and variable dictionary; independently verify row counts, market-classification dates and coding.
-- [ ] Upload pooled H5 specification, bootstrap scripts, fixed random seeds and expected test outputs.
-- [ ] Upload the final empirical results workbook and archived figure-generation scripts.
-- [ ] Supply SHA-256 checksums and archival source URLs for every input.
-- [ ] Add full Python environment lockfile, executable end-to-end driver, and CI check using actual data.
-- [ ] Resolve rights for depositing the final manuscript, original JPX/TDnet/EDINET PDF documents and third-party source records.
-- [ ] Reconcile any differences between manuscript version, supplement, empirical panel, and published source tables.
+## Not yet reproduced or deposited
+- [ ] Complete Table 2 source-count extraction with audited country/market denominators and 2022 sources.
+- [ ] Full Table 3–5 and 9 end-to-end reconciliation to final manuscript, including every specification, transition and headroom definition.
+- [ ] EDINET-linked 1,476-firm **foreign-ownership** panel, source-link mapping and dated source provenance.
+- [ ] Tables 6 and 7 models: foreign-ownership, joint bootstrap, Holm, Romano-Wolf, fixed seeds, expected outputs and H5 contrast.
+- [ ] Table 8 within-issuer document fixed-effects data and estimation code.
+- [ ] Full figure recreation, table-to-script manifest and continuous integration tests.
+- [ ] Reuse clearance for issuer-level data; sanitized/redacted deposit or reproducible licensed input access where required.
+- [ ] Independent final comparison against the accepted manuscript.
 
-Do not infer that missing issuer records mean no English disclosure. The project is descriptive for aggregate timing/scope patterns; not a verified document-level causal estimate.
+## Blind review and archiving
+The linked repository exposes the author's identity. Do not provide it as an anonymous review link. Use a journal-compliant anonymous deposit and remove identity from metadata, data paths and code. An anonymous mirror must be verified, not merely proposed. After publication/acceptance, create a versioned Zenodo archive (DOI) when appropriate; GitHub itself does not mint archival DOIs.
+
+**Do not claim complete reproducibility at this stage.**
