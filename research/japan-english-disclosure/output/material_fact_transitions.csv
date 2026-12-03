@@ -1,0 +1,14 @@
+market,status_2024,status_2025,companies
+Prime,Available,Available,545
+Prime,Available,Partially available,10
+Prime,Partially available,Available,228
+Prime,Partially available,Partially available,114
+Prime,Unavailable,Available,481
+Prime,Unavailable,Partially available,98
+Standard,Available,Available,39
+Standard,Partially available,Available,2
+Standard,Partially available,Partially available,64
+Standard,Partially available,Unavailable,2
+Standard,Unavailable,Available,5
+Standard,Unavailable,Partially available,6
+Standard,Unavailable,Unavailable,1192
