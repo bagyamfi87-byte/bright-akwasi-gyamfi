@@ -1,32 +1,30 @@
-# Japan English Disclosure Reform — Replication Materials
+# Japan English Disclosure Reform — Reproducibility Archive (in progress)
 
-Research project: mandatory English disclosure and reporting responses on the Tokyo Stock Exchange.
+**Status: PARTIAL REPRODUCTION, not a complete reproducibility deposit.**
 
-**Status (2026-12-03): PARTIAL PUBLIC REPLICATION DEPOSIT.** This folder currently contains reproducible calculations using selected published JPX survey aggregates, a source register, and a recovery checklist. It **does not yet contain** the final analysis-ready 1,476-company panel, the pooled H5 regression/bootstrap implementation, the original 2023–2025 survey CSVs, V7 recovery files, final tables/workbook, or the final manuscript. Do not represent the repository as reproducing all manuscript results.
+This project studies the descriptive reporting response to Prime Market English-disclosure requirements in Japan. The public repository contains source documentation and working scripts; original issuer-level JPX extracts, the analytical workbook, foreign-ownership data, and some model code have not yet been deposited.
 
-## Quick start
-
-Python 3.9+; standard library only:
-
-```bash
+## Reproduce selected published survey margins
+```sh
 python research/japan-english-disclosure/code/reproduce_published_margins.py
 ```
+The Frechet joint-share bounds in this older script are **supplemental** and are not a reproduction of a current numbered main-text manuscript table.
 
-The script reads `data/published_margins.csv`, prints changes in percentage points, computes Fréchet bounds on the full-scope/same-time intersection, and verifies the reported 2024/2025 difference bounds. These are **descriptive aggregate contrasts**, not firm-level causal estimates.
+## Reproduce selected matched firm-panel descriptives (input held separately)
+Install dependencies:
+```sh
+python -m pip install -r research/japan-english-disclosure/requirements.txt
+```
+Run from any location:
+```sh
+python research/japan-english-disclosure/code/rebuild_descriptive_tables.py --input /path/to/Japan_V8_V10_Empirical_Results.xlsx --out output
+```
+Expected validation: 2,786 matched firms (Prime 1,476; Standard 1,310) and the 38.54061938 pp material-fact any-English difference in change. This is not a treatment effect.
 
-## Project evidence and cautions
+## Limitations
+- The matched descriptive panel does not establish firm-level causal identification.
+- Foreign-ownership regressions, multiple-testing adjustments (including Romano-Wolf), H5 pooled contrast and within-issuer document fixed-effects results are not reproducible from the presently deposited materials.
+- Underlying JPX information may be subject to redistribution restrictions; see [SOURCES.md](SOURCES.md).
+- This is an **identified public GitHub account**, not suitable for an anonymous double-blind submission. Do not submit this URL as a blinded repository.
 
-- Annual issuer-survey proportions reflect different reporting populations; October 2023 Prime re-selection is an important compositional break.
-- Reported simultaneous English disclosure should not be treated as validated original Japanese/English document-level timestamps.
-- Issuer transfers cannot be attributed to regulatory avoidance without contemporaneous issuer-level evidence.
-- Original JPX / TDnet / EDINET records belong to their publishers; preserve URL, retrieval date, original file hashes, and usage restrictions.
-- No first-public bilingual disclosure-timestamp panel or economic market outcomes are included here.
-
-## Files
-
-- `code/reproduce_published_margins.py` — transparent arithmetic from selected JPX margins.
-- `data/published_margins.csv` — transcribed percentages used by the script, not raw JPX microdata.
-- `SOURCES.md` — primary-source pointers and source distinctions.
-- `REPLICATION_GAPS.md` — evidence and code still needed for a genuine full replication.
-
-**Citation:** Cite the actual paper and primary JPX publications, not this provisional deposit as a source of causal estimates.
+See [REPLICATION_GAPS.md](REPLICATION_GAPS.md) for the detailed gap audit and [SOURCES.md](SOURCES.md) for primary evidence.
