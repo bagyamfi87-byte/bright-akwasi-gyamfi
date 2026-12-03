@@ -1,30 +1,29 @@
-# Japan English Disclosure Reform — Reproducibility Archive (in progress)
+# Japan English Disclosure Reform — Research Replication Repository
 
-**Status: PARTIAL REPRODUCTION, not a complete reproducibility deposit.**
+**Deposit status (3 December 2026): PARTIAL, VERIFIED DESCRIPTIVE REPLICATION.** This repository is publicly accessible and identifies the author. It is **not suitable as an anonymous double-blind submission link.**
 
-This project studies the descriptive reporting response to Prime Market English-disclosure requirements in Japan. The public repository contains source documentation and working scripts; original issuer-level JPX extracts, the analytical workbook, foreign-ownership data, and some model code have not yet been deposited.
+## Files deposited
 
-## Reproduce selected published survey margins
-```sh
-python research/japan-english-disclosure/code/reproduce_published_margins.py
-```
-The Frechet joint-share bounds in this older script are **supplemental** and are not a reproduction of a current numbered main-text manuscript table.
+- `data/published_margins.csv` and `code/reproduce_published_margins.py`: selected published aggregate margin calculations; older Fréchet bounds are supplemental, not a numbered current paper table.
+- `code/rebuild_descriptive_tables.py`: independently executed and corrected for Standard issuer nonresponse. Recreates local matched descriptive rates and material-fact transition counts **from the separately held V8–V10 workbook**.
+- `output/matched_2024_2025_summary.csv`: tested summary output (Prime 1,476, Standard 1,310; material-fact any-English change contrast +38.54061938 percentage points).
+- `output/material_fact_transitions.csv`: tested matched descriptive transition counts.
+- `code/export_workbook_tables.py`: exports 14 locally held summary/audit/result sheets without publishing the two company-level sheets. This copies stored regression coefficients; **it does not refit models**.
+- `requirements.txt`, `SOURCES.md`, `DATA_RIGHTS_AND_BLIND_REVIEW.md`, `REPLICATION_GAPS.md`.
 
-## Reproduce selected matched firm-panel descriptives (input held separately)
-Install dependencies:
+## Commands
+
 ```sh
 python -m pip install -r research/japan-english-disclosure/requirements.txt
-```
-Run from any location:
-```sh
+python research/japan-english-disclosure/code/reproduce_published_margins.py
 python research/japan-english-disclosure/code/rebuild_descriptive_tables.py --input /path/to/Japan_V8_V10_Empirical_Results.xlsx --out output
+python research/japan-english-disclosure/code/export_workbook_tables.py --input /path/to/Japan_V8_V10_Empirical_Results.xlsx --out output/workbook_tables
 ```
-Expected validation: 2,786 matched firms (Prime 1,476; Standard 1,310) and the 38.54061938 pp material-fact any-English difference in change. This is not a treatment effect.
 
-## Limitations
-- The matched descriptive panel does not establish firm-level causal identification.
-- Foreign-ownership regressions, multiple-testing adjustments (including Romano-Wolf), H5 pooled contrast and within-issuer document fixed-effects results are not reproducible from the presently deposited materials.
-- Underlying JPX information may be subject to redistribution restrictions; see [SOURCES.md](SOURCES.md).
-- This is an **identified public GitHub account**, not suitable for an anonymous double-blind submission. Do not submit this URL as a blinded repository.
+The original analytical workbook is intentionally **not hosted in this public repository**, pending clearance for JPX-sourced issuer-level information. See [JPX terms](https://www.jpx.co.jp/term-of-use/) and [English guidance](https://www.jpx.co.jp/english/term-of-use/).
 
-See [REPLICATION_GAPS.md](REPLICATION_GAPS.md) for the detailed gap audit and [SOURCES.md](SOURCES.md) for primary evidence.
+## What this does not currently reproduce
+
+This repository does NOT provide the full 2023–2025 source-file reconstruction, EDINET foreign-ownership panel, foreign-ownership models, Holm or Romano–Wolf multiple-testing adjustments, joint bootstrap/H5 specifications, or original within-firm bilingual document fixed-effects analysis. Some numerical coefficients are preserved in a separate workbook but that is not equivalent to code that re-estimates them. No Zenodo DOI or anonymized mirror has been created.
+
+**Do not describe this as a full manuscript replication package or cite this identified URL in a blinded manuscript.**
