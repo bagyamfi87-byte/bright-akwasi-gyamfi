@@ -1,10 +1,8 @@
-"""Rebuild descriptive firm-level comparisons from the original V8-V10 workbook.
+"""Regenerate selected matched-panel descriptive comparisons, not regression models.
 
-This is NOT a reproduction of the manuscript's foreign-ownership models,
-Romano-Wolf bootstrap, EDINET panel, or within-issuer document fixed effects.
-Usage:
-  python code/rebuild_descriptive_tables.py --input Japan_V8_V10_Empirical_Results.xlsx --out output
-Requires openpyxl.
+Input: original locally held Japan_V8_V10_Empirical_Results.xlsx.
+This script explicitly excludes nonresponding Standard issuers from matched
+2024/2025 outcomes. Only descriptive aggregate tables are exported.
 """
 import argparse
 import csv
@@ -22,64 +20,61 @@ def write_csv(path, headers, records):
         writer.writerows(records)
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--input", required=True, type=Path)
-    ap.add_argument("--out", default=Path("output"), type=Path)
-    args = ap.parse_args()
+    p = argparse.ArgumentParser()
+    p.add_argument("--input", required=True, type=Path)
+    p.add_argument("--out", type=Path, default=Path("output"))
+    args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    wb = load_workbook(args.input, read_only=True, data_only=True)
-    ws = wb["V8 Firm Year Master"]
-    ws.reset_dimensions()
-    it = ws.iter_rows(values_only=True)
-    headers = next(it)
-    records = [dict(zip(headers, r)) for r in it]
-    by_id = defaultdict(dict)
-    for row in records:
-        if row["primary_sample"] and row["market"] in ("Prime", "Standard"):
-            by_id[str(row["code"])][int(row["year"])] = row
+    w = load_workbook(args.input, read_only=True, data_only=True)
+    sheet = w["V8 Firm Year Master"]
+    sheet.reset_dimensions()
+    it = sheet.iter_rows(values_only=True)
+    columns = next(it)
+    by_code = defaultdict(dict)
+    for values in it:
+        record = dict(zip(columns, values))
+        if record["primary_sample"] and record["market"] in ("Prime", "Standard"):
+            by_code[str(record["code"])][int(record["year"])] = record
     matched = []
-    for code, years in by_id.items():
-        if 2024 in years and 2025 in years:
-            a, b = years[2024], years[2025]
-            if a["market"] == b["market"]:
-                matched.append((code, a, b))
-    assert len(matched) == 2786, f"Unexpected matched count: {len(matched)}"
-    assert Counter(a["market"] for _, a, _ in matched) == {"Prime": 1476, "Standard": 1310}
+    for code, years in by_code.items():
+        if (2024 in years and 2025 in years
+                and years[2024]["market"] == years[2025]["market"]
+                and years[2024]["mat_any"] is not None
+                and years[2025]["mat_any"] is not None):
+            matched.append((code, years[2024], years[2025]))
+    assert len(matched) == 2786, len(matched)
+    assert Counter(a["market"] for _, a, _ in matched) == {
+        "Prime": 1476, "Standard": 1310}
     summary = []
     for outcome in OUTCOMES:
-        differences = {}
+        rates = {}
         for market in ("Prime", "Standard"):
             pairs = [(a[outcome], b[outcome]) for _, a, b in matched
                      if a["market"] == market
                      and a[outcome] is not None and b[outcome] is not None]
-            if not pairs:
-                continue
             n = len(pairs)
-            from_rate = sum(x for x, _ in pairs) / n
-            to_rate = sum(y for _, y in pairs) / n
-            delta = (to_rate - from_rate) * 100
-            summary.append((outcome, market, n, from_rate, to_rate, delta))
-            differences[market] = delta
-        if len(differences) == 2:
-            summary.append((outcome, "Prime minus Standard", "", "", "",
-                            differences["Prime"] - differences["Standard"]))
+            before = sum(x for x, _ in pairs) / n
+            after = sum(y for _, y in pairs) / n
+            change = (after - before) * 100
+            summary.append((outcome, market, n, before, after, change))
+            rates[market] = change
+        summary.append((outcome, "Prime minus Standard", "", "", "",
+                        rates["Prime"] - rates["Standard"]))
     write_csv(args.out / "matched_2024_2025_summary.csv",
-              ["outcome", "market", "paired_n", "share_2024", "share_2025", "delta_pp"], summary)
-    transitions = Counter()
-    for _, a, b in matched:
-        transitions[(a["market"], str(a["mat_status"]), str(b["mat_status"]))] += 1
+              ["outcome", "market", "paired_n", "share_2024", "share_2025", "delta_pp"],
+              summary)
+    transitions = Counter(
+        (a["market"], str(a["mat_status"]), str(b["mat_status"]))
+        for _, a, b in matched)
     write_csv(args.out / "material_fact_transitions.csv",
               ["market", "status_2024", "status_2025", "companies"],
               [(m, a, b, n) for (m, a, b), n in sorted(transitions.items())])
-    # Preserve the actual panel for local comparisons only. Do not auto-publish
-    # derivative issuer records without reviewing source licensing.
-    expected = next((r[-1] for r in summary
-                     if r[0] == "mat_any" and r[1] == "Prime minus Standard"), None)
-    assert expected is not None and abs(expected - 38.5406193756594) < 1e-8
-    print("Verified matched sample: 2,786 firms (Prime 1,476; Standard 1,310).")
-    print(f"Verified descriptive mat_any difference: {expected:.8f} pp")
-    print("Generated: matched_2024_2025_summary.csv, material_fact_transitions.csv")
-    print("Ownership models, document fixed effects and H5 bootstrap: NOT REPRODUCED.")
+    main_diff = next(r[-1] for r in summary
+                     if r[0] == "mat_any" and r[1] == "Prime minus Standard")
+    assert abs(main_diff - 38.5406193756594) < 1e-8, main_diff
+    print(f"Verified {len(matched)} firms: 1476 Prime, 1310 Standard.")
+    print(f"Descriptive mat_any change contrast: {main_diff:.8f} pp")
+    print("Results saved. No regression, ownership, bootstrap, or fixed effects reproduced.")
 
 if __name__ == "__main__":
     main()
