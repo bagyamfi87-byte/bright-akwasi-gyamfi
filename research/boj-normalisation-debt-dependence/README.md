@@ -4,16 +4,12 @@
 
 **Author:** Bright Akwasi Gyamfi, Multimedia University, Malaysia.
 
-> **Deposit status (5 December 2026): INCOMPLETE.** The repository currently contains deposit documentation only. The accompanying `BOJ_replication_package.zip` has been inspected outside GitHub but has **not yet been uploaded to this directory**. Do not cite this directory as a completed executable replication deposit until the archive or its extracted files appear here and have been verified.
+## Deposit status
 
-## Intended replication materials
+The archive [BOJ_replication_package.zip](BOJ_replication_package.zip) **is uploaded** in this GitHub directory (verified 5 December 2026). The GitHub file is 1,376,775 bytes.
 
-The supplied archive contains Python analysis and EDINET collection scripts, an R HonestDiD script, publicly sourced EDINET and JPX data extracts, an issuer roster, reference outputs, dependency specifications, and a data-availability statement.
+The package includes Python estimation and EDINET collection scripts, R HonestDiD code, public EDINET/JPX extracts, an issuer roster, reference outputs, dependency specifications and data-availability notes. The licensed Bloomberg workbook is intentionally excluded; researchers require their own lawful Bloomberg access to reconstruct the firm-level data.
 
-The Bloomberg firm-financial workbook is **not** in the supplied ZIP and must not be redistributed. Replicators with a valid Bloomberg licence need to supply their own extract.
+The deposit has been verified for **presence and file size**, not independently executed end-to-end against the paper's reported estimates.
 
-## Completing the deposit
-
-Upload the supplied `BOJ_replication_package.zip` to this directory using GitHub's **Add file → Upload files** action, or upload its extracted contents. Its root folder inside the ZIP is `boj-normalisation-debt-dependence/`. After upload, inspect the resulting file tree and amend this README to mark the deposit complete.
-
-See [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) for the accurate current availability statement and the proposed publication statement after the package is deposited.
+See [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) for the citation-ready data statement and limitations.
