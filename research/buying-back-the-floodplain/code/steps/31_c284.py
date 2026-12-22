@@ -1,0 +1,17 @@
+apply_figure_style(sizes=(9,8,7))
+# Methods: Figure1_conceptual_framework.png
+# 1. Schematic of the study's causal chain and hypotheses; no data are plotted.
+fig,ax=plt.subplots(figsize=(7.2,4.4)); ax.set_xlim(0,100); ax.set_ylim(0,76); ax.axis('off')
+box(0.8,40,19,17,'Flood shock','Feb–Mar 2022\nrecord Wilsons and\nRichmond floods','#EEF2F8',NAVY)
+box(28,56,27,17,'Risk designation','Flood exposure;\nResilient Homes\npriority zones P1–P4','#EEF2F8',NAVY)
+box(28,24,27,17,'Public acquisition','Voluntary buyback at\npre-flood value,\noffers from Feb 2023','#EEF2F8',NAVY)
+box(70,56,29,17,'Observed sale prices','All recorded sales,\nincluding inferred\ngovernment purchases','#F5F5F5',GREY)
+box(70,24,29,17,'Transaction volume','Sales per 1,000 parcels,\nbuyback zones vs\nrest of the town','#F5F5F5',GREY)
+arr((20.4,52),(27.6,62)); arr((20.4,45),(27.6,35)); arr((41.5,55.6),(41.5,41.4))
+arr((55.4,64.5),(69.6,64.5),NAVY,lw=1.6); arr((55.4,32.5),(69.6,32.5),NAVY,lw=1.6)
+hlab(62.5,68.6,'H2 (−)'); hlab(62.5,36.6,'H1 (+)')
+box(14,1,40,14,'H3  Mechanism','Acquisitions contribute: larger in P1–2;\nsmaller once matched buybacks removed','#FFFFFF',NAVY)
+box(64,1,35,14,'H4  Timing','Starts with the offers;\nfades as the programme closes','#FFFFFF',NAVY)
+arr((55,10),(61,31.6),NAVY,ls=(0,(3,2))); arr((66,15.4),(64.5,31.6),NAVY,ls=(0,(3,2)))
+ax.text(84.5,48.5,'Primary outcome: turnover\nComplementary: prices',ha='center',va='center',fontsize=8,style='italic',color=DARK)
+fig.savefig(B+'rev44/figs/Figure1_conceptual_framework.png'); check_figure(fig,B+'rev44/figs/Figure1_conceptual_framework.png',final_width_in=7.2,min_pt=7); plt.close(fig)
