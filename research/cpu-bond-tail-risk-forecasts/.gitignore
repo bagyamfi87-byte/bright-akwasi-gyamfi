@@ -1,0 +1,5 @@
+code/refit_and_penalized/data/*.csv
+code/refit_and_penalized/fits/*.pkl
+code/refit_and_penalized/output/*.csv
+*.so
+__pycache__/
