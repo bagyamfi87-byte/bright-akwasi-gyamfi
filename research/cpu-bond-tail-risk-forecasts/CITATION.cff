@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: 'If you use this material, please cite it and the original data sources listed in DATA_ACCESS.md.'
+authors:
+  - family-names: Gyamfi
+    given-names: Bright Akwasi
+title: 'Replication materials: When Does Climate Policy Uncertainty Improve Bond Tail-Risk Forecasts?'
+version: '1.0.0'
+date-released: '2026-12-23'
+url: 'https://github.com/bagyamfi87-byte/bright-akwasi-gyamfi/tree/main/research/cpu-bond-tail-risk-forecasts'
