@@ -1,0 +1,5 @@
+exec(COMMON, globals())
+S0['cb96']=S0.cb96&(S0.confirmed_buyback==True)
+print(S0.columns.tolist()); print(P.columns.tolist()[:60])
+S,UU,Sp=build(P); d0=panel(S,UU); print(d0.columns.tolist()); print(UU.columns.tolist())
+print(d0[['high']].value_counts())

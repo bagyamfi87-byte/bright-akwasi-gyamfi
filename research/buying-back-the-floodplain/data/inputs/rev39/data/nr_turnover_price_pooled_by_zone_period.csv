@@ -1,0 +1,13 @@
+zone,per,n,med,rate
+Outside,A pre,1642,462900.0,28.9
+Outside,B post,458,611000.0,19.2
+Outside,C buyback era,1165,629000.0,26.0
+P1-2,A pre,106,350000.0,15.5
+P1-2,B post,68,262500.0,23.7
+P1-2,C buyback era,292,320000.0,54.2
+P3,A pre,149,375000.0,26.2
+P3,B post,84,277500.0,35.1
+P3,C buyback era,284,360000.0,63.3
+P4,A pre,1500,490000.0,47.0
+P4,B post,509,550000.0,37.8
+P4,C buyback era,1263,580000.0,50.1

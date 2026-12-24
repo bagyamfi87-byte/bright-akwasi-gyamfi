@@ -1,0 +1,7 @@
+S=S.merge(UU[['unit','high']],on='unit',how='left')
+S['cd']=pd.to_datetime(S.contract_date,errors='coerce')
+S['era']=S.q>=pd.Period('2023Q1')
+print(S.groupby(['high','era']).size())
+print(S[S.era].groupby(['town','high']).size().unstack())
+print(S[S.era&S.cb96].groupby(['town','high']).size().unstack())
+print(S.primary_purpose.value_counts().head(8)); print(S.q.min(),S.q.max())
